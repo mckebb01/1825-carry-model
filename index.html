@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>1825 W. Main — Carry Cost & Break-Even</title>
+<title>Owner-Occupied Building — Carry Cost & Break-Even</title>
 <style>
   :root{
     --orange:#FF5733; --bg:#0e0f11; --panel:#17181c; --panel2:#1e2025; --line:#2a2d33;
@@ -68,9 +68,9 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="kicker">1825 W. Main · KM Ventures</div>
-    <h1>What does the building cost us, and what has to be true?</h1>
-    <p class="lede">Drag the drivers. This shows the <b>all-in monthly carry</b> (loan payment, property taxes, insurance, reserves), then backs into <b>what the gym and the brewery each have to do</b> to cover their share.</p>
+    <div class="kicker">Owner-occupied building · carry model</div>
+    <h1>What does the building cost, and what has to be true?</h1>
+    <p class="lede">Drag the drivers. This shows the <b>all-in monthly carry</b> (loan payment, property taxes, insurance, reserves), then backs into <b>what the gym and the brewery each have to do</b> to cover their share. Enter your real numbers live; nothing is saved.</p>
   </header>
 
   <div class="grid hero">
@@ -125,7 +125,7 @@
         <h2>What has to be true</h2>
         <div class="be">
           <div>
-            <div class="grp" style="margin-top:0">Velocity (gym)</div>
+            <div class="grp" style="margin-top:0">Gym</div>
             <div class="row"><span class="k">Monthly building cost</span><span class="v" id="g-cost"></span></div>
             <div class="row"><span class="k">Rent today</span><span class="v" id="g-today"></span></div>
             <div class="row"><span class="k">Net new cost / month</span><span class="v" id="g-new"></span></div>
@@ -134,7 +134,7 @@
             <div class="row" style="margin-top:6px"><span class="k">Occupancy cost (% of MRR)</span><span class="v" id="g-occ"></span></div>
           </div>
           <div>
-            <div class="grp" style="margin-top:0">Wunderwerk (brewery)</div>
+            <div class="grp" style="margin-top:0">Brewery / taproom</div>
             <div class="row"><span class="k">Monthly building cost</span><span class="v" id="b-cost"></span></div>
             <div style="margin-top:14px; color:var(--muted); font-size:13px">Revenue it must clear (at <span id="b-occlab"></span> occupancy cost)</div>
             <div class="bigfig" id="b-rev" style="color:var(--orange)"></div>
@@ -145,18 +145,18 @@
         <div class="note" id="callout"></div>
       </div>
 
-      <div class="note">Rough planning tool, not a lender quote. Property taxes use Indiana's ~commercial rate on the post-rehab value before any abatement or SEED deduction, so the real tax line is likely lower. Insurance and reserves are estimates. The gym break-even mirrors your "fewer than 8 members" math: net new cost divided by average revenue per member.</div>
+      <div class="note">Rough planning tool, not a lender quote. Property taxes apply the rate to the post-rehab value before any abatement or incentive deduction, so the real tax line is likely lower. Insurance and reserves are estimates. The gym break-even is net new cost (vs today's rent) divided by average revenue per member.</div>
     </div>
   </div>
-  <div class="foot">1825 W. Main carry model · working assumptions · private, do not distribute</div>
+  <div class="foot">Carry cost &amp; break-even model · working assumptions · enter your own figures</div>
 </div>
 
 <script>
 const DEFAULTS = {
-  price:920000, buildout:500000, downPct:10, rate:6.0, term:25,
+  price:1000000, buildout:500000, downPct:10, rate:6.0, term:25,
   taxRate:2.5, insurance:15000, maint:18000,
-  gymSF:5400, brewSF:4055, totalSF:18014, tpRent:13,
-  gymRentToday:1000, revPerMember:530, gymMRR:62500, brewOccPct:12
+  gymSF:5000, brewSF:4000, totalSF:18000, tpRent:13,
+  gymRentToday:1000, revPerMember:500, gymMRR:50000, brewOccPct:12
 };
 let S = {...DEFAULTS};
 
