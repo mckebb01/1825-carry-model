@@ -19,7 +19,7 @@
   header{padding:38px 0 14px}
   .kicker{color:var(--orange); font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:12px}
   h1{font-size:30px; font-weight:800; margin:6px 0 10px; letter-spacing:-.02em}
-  .lede{color:var(--muted); max-width:780px; font-size:15.5px}
+  .lede{color:var(--muted); max-width:800px; font-size:15.5px}
   .lede b{color:var(--txt)}
   .grid{display:grid; gap:18px}
   .hero{grid-template-columns:repeat(3,1fr); margin:24px 0 4px}
@@ -56,6 +56,14 @@
   @media(max-width:760px){.two{grid-template-columns:1fr}}
   .be{display:grid; grid-template-columns:1fr 1fr; gap:18px}
   @media(max-width:760px){.be{grid-template-columns:1fr}}
+  table{width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums}
+  th,td{padding:10px 8px; text-align:right; border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left; color:var(--muted)}
+  thead th{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:700}
+  tr.tot td{font-weight:800; border-top:2px solid var(--line); border-bottom:none}
+  tr.tot td:first-child{color:var(--txt)}
+  tr.tot .num{color:var(--orange)}
+  .credit{color:var(--good)}
   .bigfig{font-size:30px; font-weight:800; font-variant-numeric:tabular-nums; margin:4px 0}
   .note{background:var(--panel2); border:1px solid var(--line); border-left:3px solid var(--orange); border-radius:10px;
     padding:14px 16px; color:var(--muted); font-size:13.5px; margin-top:16px}
@@ -69,8 +77,8 @@
 <div class="wrap">
   <header>
     <div class="kicker">Owner-occupied building · carry model</div>
-    <h1>What does the building cost, and what has to be true?</h1>
-    <p class="lede">Drag the drivers. This shows the <b>all-in monthly carry</b> (loan payment, property taxes, insurance, reserves), then backs into <b>what the gym and the brewery each have to do</b> to cover their share. Enter your real numbers live; nothing is saved.</p>
+    <h1>What does the building cost, and who carries what?</h1>
+    <p class="lede">Drag the drivers. This shows the <b>all-in monthly carry</b> (loan, taxes, insurance, reserves), then splits it honestly: each business carries <b>its own build-out</b>, the shared shell and whole-building improvements split <b>by square footage</b>, and the outside-rent surplus splits <b>50/50</b>. Enter your real numbers live; nothing is saved.</p>
   </header>
 
   <div class="grid hero">
@@ -88,7 +96,7 @@
     <div class="metric"><div class="rail"></div>
       <div class="lab">Brewery monthly target</div>
       <div class="big" id="m-brew">—</div>
-      <div class="sub">its share of the carry</div>
+      <div class="sub">sales needed to carry its space</div>
     </div>
   </div>
 
@@ -108,16 +116,21 @@
           <div class="row"><span class="k">Maintenance &amp; reserves</span><span class="v" id="o-maint"></span></div>
           <div class="row tot"><span class="k">All-in monthly</span><span class="v" id="o-nut"></span></div>
           <div class="row" style="margin-top:8px"><span class="k">Annual</span><span class="v" id="o-annual"></span></div>
-          <div class="row"><span class="k">Loan amount financed</span><span class="v" id="o-loan"></span></div>
+          <div class="row"><span class="k">Total project financed</span><span class="v" id="o-loan"></span></div>
         </div>
         <div class="card">
-          <h2>Who carries it</h2>
-          <div class="row"><span class="k">Third-party rent income</span><span class="v" id="o-tp"></span></div>
-          <div class="row tot"><span class="k">Net carry (gym + brewery)</span><span class="v" id="o-net"></span></div>
-          <div style="height:10px"></div>
-          <div class="row"><span class="k">Gym share (<span id="o-gymsf"></span>)</span><span class="v" id="o-gymshare"></span></div>
-          <div class="row"><span class="k">Brewery share (<span id="o-brewsf"></span>)</span><span class="v" id="o-brewshare"></span></div>
-          <div class="row"><span class="k">Cost per SF / month</span><span class="v" id="o-psf"></span></div>
+          <h2>How the cost splits</h2>
+          <table>
+            <thead><tr><th></th><th>Gym</th><th>Brewery</th></tr></thead>
+            <tbody>
+              <tr><td>Shell + KM (by SF)</td><td class="num" id="s-gym-shell"></td><td class="num" id="s-brew-shell"></td></tr>
+              <tr><td>Own build-out</td><td class="num" id="s-gym-bo"></td><td class="num" id="s-brew-bo"></td></tr>
+              <tr><td>Outside-rent credit</td><td class="num credit" id="s-gym-cr"></td><td class="num credit" id="s-brew-cr"></td></tr>
+              <tr class="tot"><td>Carries / mo</td><td class="num" id="s-gym-tot"></td><td class="num" id="s-brew-tot"></td></tr>
+            </tbody>
+          </table>
+          <div class="row" style="margin-top:12px"><span class="k">Outside space leases for</span><span class="v" id="o-tp"></span></div>
+          <div class="row"><span class="k">Net carry (both of you)</span><span class="v" id="o-net"></span></div>
         </div>
       </div>
 
@@ -126,7 +139,7 @@
         <div class="be">
           <div>
             <div class="grp" style="margin-top:0">Gym</div>
-            <div class="row"><span class="k">Monthly building cost</span><span class="v" id="g-cost"></span></div>
+            <div class="row"><span class="k">Carries / month</span><span class="v" id="g-cost"></span></div>
             <div class="row"><span class="k">Rent today</span><span class="v" id="g-today"></span></div>
             <div class="row"><span class="k">Net new cost / month</span><span class="v" id="g-new"></span></div>
             <div style="margin-top:14px; color:var(--muted); font-size:13px">New members to break even</div>
@@ -135,8 +148,8 @@
           </div>
           <div>
             <div class="grp" style="margin-top:0">Brewery / taproom</div>
-            <div class="row"><span class="k">Monthly building cost</span><span class="v" id="b-cost"></span></div>
-            <div style="margin-top:14px; color:var(--muted); font-size:13px">Revenue it must clear (at <span id="b-occlab"></span> occupancy cost)</div>
+            <div class="row"><span class="k">Carries / month</span><span class="v" id="b-cost"></span></div>
+            <div style="margin-top:14px; color:var(--muted); font-size:13px">Sales it must clear (at <span id="b-occlab"></span> rent load)</div>
             <div class="bigfig" id="b-rev" style="color:var(--orange)"></div>
             <div class="row" style="margin-top:6px"><span class="k">Per week</span><span class="v" id="b-week"></span></div>
             <div class="row"><span class="k">Per day open</span><span class="v" id="b-day"></span></div>
@@ -145,7 +158,7 @@
         <div class="note" id="callout"></div>
       </div>
 
-      <div class="note">Rough planning tool, not a lender quote. Property taxes apply the rate to the post-rehab value before any abatement or incentive deduction, so the real tax line is likely lower. Insurance and reserves are estimates. The gym break-even is net new cost (vs today's rent) divided by average revenue per member.</div>
+      <div class="note">Rough planning tool, not a lender quote. Each business carries its own build-out in full. The building shell (purchase price + whole-building KM improvements), plus taxes, insurance, and reserves, splits by square footage. The outside space pays its own SF share; any rent above that is KM profit, split 50/50, credited to each side. Property tax applies the rate to post-rehab value before any abatement, so the real tax line is likely lower.</div>
     </div>
   </div>
   <div class="foot">Carry cost &amp; break-even model · working assumptions · enter your own figures</div>
@@ -153,7 +166,8 @@
 
 <script>
 const DEFAULTS = {
-  price:1000000, buildout:500000, downPct:10, rate:6.0, term:25,
+  price:1000000, gymBO:350000, brewBO:50000, kmBO:100000,
+  downPct:10, rate:6.0, term:25,
   taxRate:2.5, insurance:15000, maint:18000,
   gymSF:5000, brewSF:4000, totalSF:18000, tpRent:13,
   gymRentToday:1000, revPerMember:500, gymMRR:50000, brewOccPct:12
@@ -163,10 +177,14 @@ let S = {...DEFAULTS};
 const GROUPS = [
   ["The deal",[
     ["price","Building price","money",500000,1200000,10000],
-    ["buildout","Build-out","money",100000,700000,10000],
     ["downPct","Down payment %","pct",10,30,1],
     ["rate","Interest rate","rate",4.5,9,0.05],
     ["term","Loan term","yr",10,25,1],
+  ]],
+  ["Build-out (who drives it)",[
+    ["gymBO","Gym build-out","money",0,600000,10000],
+    ["brewBO","Brewery build-out","money",0,400000,10000],
+    ["kmBO","Whole-building (KM) improvements","money",0,400000,10000],
   ]],
   ["Carrying costs",[
     ["taxRate","Property tax rate (of value)","rate",0,3.5,0.05],
@@ -183,11 +201,11 @@ const GROUPS = [
     ["gymRentToday","Gym rent today / mo","money",0,5000,100],
     ["revPerMember","Avg revenue / member / mo","money",300,900,10],
     ["gymMRR","Gym MRR today / mo","money",40000,130000,2500],
-    ["brewOccPct","Brewery target occupancy cost %","pct",6,20,1],
+    ["brewOccPct","Brewery target rent load %","pct",6,20,1],
   ]],
 ];
 
-const fmt$ = n => "$"+Math.round(n).toLocaleString();
+const fmt$ = n => (n<0?"-$":"$")+Math.round(Math.abs(n)).toLocaleString();
 const fmtSF = n => Math.round(n).toLocaleString()+" SF";
 const disp = (k,v)=> k==="money"?(v>=1000?fmt$(v):"$"+v): k==="sf"?fmtSF(v): k==="pct"?v+"%": k==="rate"?v.toFixed(2)+"%": k==="yr"?v+" yr": v;
 
@@ -215,57 +233,75 @@ function buildControls(){
 }
 
 function compute(){
-  const project = S.price + S.buildout;
-  const loan = project*(1-S.downPct/100);
-  const pi = pmt(S.rate, S.term, loan);
+  const ld = 1 - S.downPct/100;            // financed fraction
+  const project = S.price + S.gymBO + S.brewBO + S.kmBO;
+  const loan = project*ld;
+
+  // component P&I (same terms => additive)
+  const piTotal  = pmt(S.rate,S.term, loan);
+  const piGymBO  = pmt(S.rate,S.term, S.gymBO*ld);
+  const piBrewBO = pmt(S.rate,S.term, S.brewBO*ld);
+  const piShell  = pmt(S.rate,S.term, (S.price+S.kmBO)*ld);
+
   const tax = project*(S.taxRate/100)/12;
   const ins = S.insurance/12;
   const maint = S.maint/12;
-  const nut = pi+tax+ins+maint;
+  const nut = piTotal + tax + ins + maint;
 
-  const tpSF = Math.max(0, S.totalSF - S.gymSF - S.brewSF);
-  const tpIncome = tpSF*S.tpRent/12;
-  const net = Math.max(0, nut - tpIncome);
+  // shared shell pool spread across ALL square footage
+  const sharedMonthly = piShell + tax + ins + maint;
+  const perSF = sharedMonthly/S.totalSF;
+  const outsideSF = Math.max(0, S.totalSF - S.gymSF - S.brewSF);
+  const tpIncome = outsideSF*S.tpRent/12;
+  const outsideShell = perSF*outsideSF;
+  const outsideNet = tpIncome - outsideShell;     // KM surplus from outside space (can be +/-)
 
-  const gbSF = S.gymSF + S.brewSF;
-  const gymShare = net * S.gymSF/gbSF;
-  const brewShare = net * S.brewSF/gbSF;
+  const gymShell = perSF*S.gymSF;
+  const brewShell = perSF*S.brewSF;
+  const credit = outsideNet/2;                     // split 50/50 -> each side
+  const gymTotal = gymShell + piGymBO - credit;
+  const brewTotal = brewShell + piBrewBO - credit;
+  const net = gymTotal + brewTotal;                // == nut - tpIncome
 
-  const gymNew = gymShare - S.gymRentToday;
+  // gym break-even
+  const gymNew = gymTotal - S.gymRentToday;
   const members = Math.max(0, gymNew/S.revPerMember);
-  const gymOcc = gymShare/S.gymMRR*100;
-  const brewRev = brewShare/(S.brewOccPct/100);
+  const gymOcc = gymTotal/S.gymMRR*100;
+  // brewery sales target
+  const brewRev = brewTotal>0 ? brewTotal/(S.brewOccPct/100) : 0;
 
   // hero
-  set("m-nut",fmt$(nut)); set("m-nut-sub","loan "+fmt$(pi)+" + taxes/ins/reserves");
+  set("m-nut",fmt$(nut)); set("m-nut-sub","loan "+fmt$(piTotal)+" + taxes/ins/reserves");
   set("m-gym",Math.ceil(members)+(Math.ceil(members)===1?" member":" members"));
   set("m-gym-sub","net new cost "+fmt$(Math.max(0,gymNew))+"/mo");
   const gp=document.getElementById("m-gym-pill");
   if(gymOcc<=15){gp.textContent=gymOcc.toFixed(0)+"% of MRR — healthy"; gp.className="pill good";}
   else if(gymOcc<=22){gp.textContent=gymOcc.toFixed(0)+"% of MRR — workable"; gp.className="pill warn";}
   else{gp.textContent=gymOcc.toFixed(0)+"% of MRR — heavy"; gp.className="pill bad";}
-  set("m-brew",fmt$(brewShare));
+  set("m-brew",fmt$(brewRev));
 
   // carrying cost card
-  set("o-pi",fmt$(pi)); set("o-tax",fmt$(tax)); set("o-ins",fmt$(ins)); set("o-maint",fmt$(maint));
+  set("o-pi",fmt$(piTotal)); set("o-tax",fmt$(tax)); set("o-ins",fmt$(ins)); set("o-maint",fmt$(maint));
   set("o-nut",fmt$(nut)); set("o-annual",fmt$(nut*12)); set("o-loan",fmt$(loan));
 
-  // who carries it
+  // split table
+  set("s-gym-shell",fmt$(gymShell)); set("s-brew-shell",fmt$(brewShell));
+  set("s-gym-bo",fmt$(piGymBO)); set("s-brew-bo",fmt$(piBrewBO));
+  set("s-gym-cr",(credit>=0?"-":"+")+fmt$(Math.abs(credit)).replace("-",""));
+  set("s-brew-cr",(credit>=0?"-":"+")+fmt$(Math.abs(credit)).replace("-",""));
+  set("s-gym-tot",fmt$(gymTotal)); set("s-brew-tot",fmt$(brewTotal));
   set("o-tp",fmt$(tpIncome)); set("o-net",fmt$(net));
-  set("o-gymsf",fmtSF(S.gymSF)); set("o-brewsf",fmtSF(S.brewSF));
-  set("o-gymshare",fmt$(gymShare)); set("o-brewshare",fmt$(brewShare));
-  set("o-psf","$"+(net/gbSF).toFixed(2));
 
   // what has to be true
-  set("g-cost",fmt$(gymShare)); set("g-today",fmt$(S.gymRentToday)); set("g-new",fmt$(gymNew));
+  set("g-cost",fmt$(gymTotal)); set("g-today",fmt$(S.gymRentToday)); set("g-new",fmt$(gymNew));
   set("g-members",Math.ceil(members)+(Math.ceil(members)===1?" member":" members"));
   set("g-occ",gymOcc.toFixed(1)+"%");
-  set("b-cost",fmt$(brewShare)); set("b-occlab",S.brewOccPct+"%");
+  set("b-cost",fmt$(brewTotal)); set("b-occlab",S.brewOccPct+"%");
   set("b-rev",fmt$(brewRev)+" / mo");
   set("b-week",fmt$(brewRev/4.33)); set("b-day",fmt$(brewRev/4.33/5));
 
   document.getElementById("callout").innerHTML =
-    `The building costs <b style="color:var(--orange)">${fmt$(nut)}/month</b> all in. Outside tenants cover ${fmt$(tpIncome)}, leaving <b>${fmt$(net)}</b> for the two of you. The gym carries ${fmt$(gymShare)} (about <b>${Math.ceil(members)} more members</b> than today's rent), the brewery carries ${fmt$(brewShare)} (needs roughly <b>${fmt$(brewRev)}/mo</b> in sales at a ${S.brewOccPct}% rent load).`;
+    `The building costs <b style="color:var(--orange)">${fmt$(nut)}/month</b> all in. The outside space leases for ${fmt$(tpIncome)}, leaving <b>${fmt$(net)}</b> for the two of you. The gym carries <b>${fmt$(gymTotal)}</b> (its shell share + its build-out, ~${Math.ceil(members)} more members than today's rent); the brewery carries <b>${fmt$(brewTotal)}</b> (about ${fmt$(brewRev)}/mo in sales at a ${S.brewOccPct}% rent load).`;
 }
 function set(id,v){const el=document.getElementById(id); if(el) el.textContent=v;}
 
